@@ -11,6 +11,7 @@ Lovász Local Lemma in the "variable model", specialised to 2-colourings of hype
 if every edge has `r` vertices and every vertex lies in at most `D` edges, and
 `8 r (D - 1) ≤ 2^r`, then the hypergraph is 2-colourable.
 -/
+import Mathlib
 import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
 
 open Finset
