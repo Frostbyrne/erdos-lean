@@ -92,7 +92,7 @@ theorem mk_E [WellFoundedLT S] (X : Set S) (hc : X.Countable) (hi : X.Infinite) 
   have := hinf.to_subtype
   exact Cardinal.mk_eq_aleph0 _
 
-theorem pairEmbed_apply {x y : S} (h : x < y) : (pairEmbed h) 0 = x ∧ (pairEmbed h) 1 = y := by
+theorem pairEmbed_apply {x y : S} (h : x < y) : (pairEmbed h) 0 = x ∧ (pairEmbed h) 1 = y :=
   ⟨rfl, rfl⟩
 
 end ErdosLean.E603
