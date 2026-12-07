@@ -216,10 +216,8 @@ theorem claim (H : Finset (Finset V)) (d : ℕ) (q y : ℝ) (hy0 : 0 ≤ y) (hyd
     · rw [h0]
       simp
     · have hlt : S2.card < n := by
-        have hsplit := card_filter_split_not S (fun f => Disjoint f e)
+        have hsplit : S2.card + S1.card = S.card := card_filter_split_not S (fun f => Disjoint f e)
         have : 0 < S1.card := Finset.card_pos.mpr hne
-        have e1 : S2.card = (S.filter (fun f => Disjoint f e)).card := rfl
-        have e2 : S1.card = (S.filter (fun x => ¬ (fun f => Disjoint f e) x)).card := rfl
         omega
       have := Finset.sum_le_card_nsmul S1 (fun f => (((good S2).filter (Mono f)).card : ℝ))
         (y * (good S2).card) (by
