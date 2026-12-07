@@ -64,7 +64,8 @@ theorem card_filter_split (B : Finset (V → Bool)) (hB : Invariant e B)
       simp [ext, hv]
     rw [hP x, hx]
     rfl
-  rw [Fintype.card_congr (E.subtypeEquiv h2)]
+  rw [Fintype.card_congr (Equiv.subtypeEquiv (p := fun x => P x ∧ x ∈ B)
+    (q := fun p : ({v // v ∈ e} → Bool) × ({v // v ∉ e} → Bool) => P' p.1 ∧ ext e p.2 ∈ B) E h2)]
   rw [Fintype.card_congr (Equiv.subtypeProdEquivProd), Fintype.card_prod]
 
 theorem card_mono_subtype (he : e.Nonempty) :
@@ -94,7 +95,7 @@ theorem card_filter_mono_mul (he : e.Nonempty) (B : Finset (V → Bool)) (hB : I
     · intro h a ha b hb
       exact h ⟨a, ha⟩ ⟨b, hb⟩)
   have hT := card_filter_split e B hB (fun _ => True) (fun _ => True) (fun _ => Iff.rfl)
-  rw [Finset.filter_True] at hT
+  rw [Finset.filter_true_of_mem (fun _ _ => trivial)] at hT
   rw [hM, hT, card_mono_subtype e he]
   have : Fintype.card {y : {v // v ∈ e} → Bool // True} = 2 ^ e.card := by
     rw [Fintype.card_congr (Equiv.subtypeUnivEquiv (fun _ => trivial))]
@@ -103,6 +104,17 @@ theorem card_filter_mono_mul (he : e.Nonempty) (B : Finset (V → Bool)) (hB : I
   ring
 
 end independence
+
+theorem card_filter_split_not {α : Type*} (s : Finset α) (p : α → Prop) [DecidablePred p] :
+    (s.filter p).card + (s.filter (fun x => ¬ p x)).card = s.card := by
+  first
+  | exact Finset.filter_card_add_filter_neg_card_eq_card p
+  | exact Finset.card_filter_add_card_filter_not p
+  | exact Finset.card_filter_add_card_filter_neg p
+  | (rw [← Finset.card_union_of_disjoint (Finset.disjoint_filter_filter_neg s s p),
+        Finset.filter_union_filter_neg_eq])
+  | (rw [← Finset.card_union_eq_card_add_card.mpr (Finset.disjoint_filter_filter_neg s s p),
+        Finset.filter_union_filter_neg_eq])
 
 theorem good_insert (e : Finset V) (S : Finset (Finset V)) :
     good (insert e S) = (good S).filter (fun x => ¬ Mono e x) := by
@@ -198,8 +210,7 @@ theorem claim (H : Finset (Finset V)) (d : ℕ) (q y : ℝ) (hy0 : 0 ≤ y) (hyd
     · rw [h0]
       simp
     · have hlt : S2.card < n := by
-        have hsplit := Finset.filter_card_add_filter_neg_card_eq_card
-          (s := S) (fun f => Disjoint f e)
+        have hsplit := card_filter_split_not S (fun f => Disjoint f e)
         have : 0 < S1.card := Finset.card_pos.mpr hne
         omega
       have := Finset.sum_le_card_nsmul S1 (fun f => (((good S2).filter (Mono f)).card : ℝ))
@@ -228,7 +239,11 @@ theorem good_pos (H : Finset (Finset V)) (y : ℝ) (hy1 : y < 1)
   induction S using Finset.induction_on with
   | empty =>
     intro _
-    simp only [good, Finset.notMem_empty, IsEmpty.forall_iff, implies_true, Finset.filter_True]
+    have : good (∅ : Finset (Finset V)) = univ := by
+      apply Finset.filter_true_of_mem
+      intro x _ f hf
+      simp at hf
+    rw [this]
     exact Finset.univ_nonempty.card_pos
   | @insert e S heS ih =>
     intro hsub
@@ -236,7 +251,7 @@ theorem good_pos (H : Finset (Finset V)) (y : ℝ) (hy1 : y < 1)
     have he : e ∈ H := hsub (Finset.mem_insert_self _ _)
     have hpos := ih hS
     have hc := hcl S hS e he
-    have hsplit := Finset.filter_card_add_filter_neg_card_eq_card (s := good S) (Mono e)
+    have hsplit := card_filter_split_not (good S) (Mono e)
     rw [good_insert]
     have hR : (0 : ℝ) < ((good S).filter (fun x => ¬ Mono e x)).card := by
       have hsplit' : (((good S).filter (Mono e)).card : ℝ) +
