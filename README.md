@@ -10,6 +10,7 @@ from scratch on every push.
 
 | Problem | Statement (formal-conjectures) | Result | Proof idea | Lean |
 |---|---|---|---|---|
+| [#603](https://www.erdosproblems.com/603) | `Erdos603.erdos_603` | **No uniform bound** on the number of colours | Edge sets of countably infinite cliques in `K_κ`, `κ = (2^C)⁺`, pairwise meet in `C(m,2) ≠ 2` edges; the **Erdős–Rado** relation `(2^κ)⁺ → (κ⁺)²_κ` gives a monochromatic one (argument due to GPT-5.4 Pro, prompted by Chojecki). Erdős–Rado vendored from Cameron Freer's [vaught-conjecture-palomar](https://github.com/cameronfreer/vaught-conjecture-palomar) (Apache-2.0) | [`Erdos603.lean`](ErdosLean/Erdos603.lean) |
 | [#833](https://www.erdosproblems.com/833) | `Erdos833.erdos_833` | **Yes**, with `c = 1/32` | A self-contained finite (counting) **Lovász Local Lemma** in the variable model: if `8r(D−1) ≤ 2^r` then every `r`-uniform hypergraph of max degree `D` is 2-colourable (Erdős–Lovász 1975) | [`Erdos833.lean`](ErdosLean/Erdos833.lean) |
 | [#834](https://www.erdosproblems.com/834) (i) | `Erdos834.erdos_834.parts.i` | **No** (transversal criticality) | Weighted **Bollobás set-pairs inequality** `∑ 1/C(aᵢ+bᵢ,aᵢ) ≤ 1`, proved by induction on the ground set ⇒ at most 10 edges ⇒ min degree ≤ 6 (R. Li 2025) | [`Erdos834.lean`](ErdosLean/Erdos834.lean) |
 | [#834](https://www.erdosproblems.com/834) (ii) | `Erdos834.erdos_834.parts.ii` | **Yes** (colour criticality) | R. Li's 9-vertex hypergraph, with kernel-checked (`decide +kernel`) criticality certificates | [`Erdos834.lean`](ErdosLean/Erdos834.lean) |
@@ -28,7 +29,7 @@ The [CI workflow](.github/workflows/build.yml) runs exactly this. Its log contai
 ## Scope and limitations
 
 * These are formalizations of results that were **already proved on paper**: Erdős–Lovász (1975)
-  for #833, and R. Li (arXiv:2512.24850) for #834. What's new is the machine-checked proof of
+  for #833, R. Li (arXiv:2512.24850) for #834, and the erdosproblems.com argument for #603. What's new is the machine-checked proof of
   the official formal statements, together with reusable components: a finite Lovász Local Lemma
   for hypergraph 2-colouring, and the weighted Bollobás set-pairs inequality.
 * As of December 2026 the erdosproblems.com database lists these problems as solved but without
