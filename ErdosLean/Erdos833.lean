@@ -66,7 +66,13 @@ theorem card_filter_split (B : Finset (V → Bool)) (hB : Invariant e B)
     rfl
   rw [Fintype.card_congr (Equiv.subtypeEquiv (p := fun x => P x ∧ x ∈ B)
     (q := fun p : ({v // v ∈ e} → Bool) × ({v // v ∉ e} → Bool) => P' p.1 ∧ ext e p.2 ∈ B) E h2)]
-  rw [Fintype.card_congr (Equiv.subtypeProdEquivProd), Fintype.card_prod]
+  first
+  | exact (Fintype.card_congr (Equiv.subtypeProdEquivProd (p := P') (q := fun z => ext e z ∈ B))).trans
+      (Fintype.card_prod _ _)
+  | exact (Fintype.card_congr (@Equiv.subtypeProdEquivProd _ _ P' (fun z => ext e z ∈ B))).trans
+      (Fintype.card_prod _ _)
+  | exact (Fintype.card_congr (@Equiv.subtypeProdEquivProd _ _ P' (fun z => ext e z ∈ B) _ _)).trans
+      (Fintype.card_prod _ _)
 
 theorem card_mono_subtype (he : e.Nonempty) :
     Fintype.card {y : {v // v ∈ e} → Bool // ∀ a b, y a = y b} = 2 := by
@@ -212,6 +218,8 @@ theorem claim (H : Finset (Finset V)) (d : ℕ) (q y : ℝ) (hy0 : 0 ≤ y) (hyd
     · have hlt : S2.card < n := by
         have hsplit := card_filter_split_not S (fun f => Disjoint f e)
         have : 0 < S1.card := Finset.card_pos.mpr hne
+        have e1 : S2.card = (S.filter (fun f => Disjoint f e)).card := rfl
+        have e2 : S1.card = (S.filter (fun x => ¬ (fun f => Disjoint f e) x)).card := rfl
         omega
       have := Finset.sum_le_card_nsmul S1 (fun f => (((good S2).filter (Mono f)).card : ℝ))
         (y * (good S2).card) (by
