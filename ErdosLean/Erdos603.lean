@@ -76,9 +76,8 @@ theorem mk_E [WellFoundedLT S] (X : Set S) (hc : X.Countable) (hi : X.Infinite) 
     Cardinal.mk (E X) = ℵ₀ := by
   have hcount : (E X).Countable := (hc.prod hc).preimage Subtype.val_injective
   have hinf : (E X).Infinite := by
-    obtain ⟨a, haX, hmin⟩ : ∃ a ∈ X, ∀ y ∈ X, a ≤ y :=
-      ⟨wellFounded_lt.min X hi.nonempty, wellFounded_lt.min_mem _ _,
-        fun y hy => not_lt.mp (wellFounded_lt.not_lt_min X hi.nonempty hy)⟩
+    obtain ⟨a, haX, hmin'⟩ := wellFounded_lt.has_min X hi.nonempty
+    have hmin : ∀ y ∈ X, a ≤ y := fun y hy => not_lt.mp (hmin' y hy)
     have hi' : (X \ {a}).Infinite := hi.diff (Set.finite_singleton a)
     haveI := hi'.to_subtype
     refine Set.infinite_of_injective_forall_mem
@@ -112,7 +111,7 @@ theorem erdos_603 :
   have hκ : ℵ₀ ≤ κ := hκdef ▸ le_max_right _ _
   have hC : Cardinal.mk C.out ≤ κ := by
     rw [Cardinal.mk_out, hκdef]; exact le_max_left _ _
-  haveI hSinf : Infinite (Source κ) :=
+  have hSinf : Infinite (Source κ) :=
     Cardinal.infinite_iff.mpr (by rw [mk_source]; exact aleph0_le_succ_two_power hκ)
   refine ⟨Edge (Source κ),
     {A | ∃ X : Set (Source κ), X.Countable ∧ X.Infinite ∧ A = E X}, ?_, ?_, ?_, ?_⟩
@@ -131,7 +130,7 @@ theorem erdos_603 :
         (fun x hx => Or.inr (Or.inr hx))
     · exact ⟨Or.inl rfl, Or.inr (Or.inl rfl)⟩
   · intro c
-    haveI : Infinite (Order.succ κ).ord.ToType :=
+    have : Infinite (Order.succ κ).ord.ToType :=
       Cardinal.infinite_iff.mpr (by
         rw [Cardinal.mk_ord_toType]; exact hκ.trans (Order.le_succ κ))
     obtain ⟨f, b, hf⟩ := pairErdosRado_general κ hκ hC
