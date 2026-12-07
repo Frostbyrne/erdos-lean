@@ -32,8 +32,11 @@ The [CI workflow](.github/workflows/build.yml) runs exactly this. Its log contai
   for #833, R. Li (arXiv:2512.24850) for #834, and the erdosproblems.com argument for #603. What's new is the machine-checked proof of
   the official formal statements, together with reusable components: a finite Lovász Local Lemma
   for hypergraph 2-colouring, and the weighted Bollobás set-pairs inequality.
-* As of December 2026 the erdosproblems.com database lists these problems as solved but without
-  a Lean proof.
+* **Not the first formal proofs.** Earlier complete Lean proofs of these statements exist in
+  [plby/lean-proofs](https://github.com/plby/lean-proofs) (Aug 2026) and
+  [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents). The proofs here
+  were written independently, with different arguments (a finite counting Local Lemma; induction proof
+  of weighted Bollobás). They are offered as alternative, self-contained proofs, not as priority claims.
 * The constant `c = 1/32` in #833 is chosen for proof convenience. The paper bound is
   `2^(r−1)/(4r)`; ours is `2^r/(8r) + 1`.
 
