@@ -1,0 +1,42 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore lake packages cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/packages
+          key: lake-pkgs-${{ hashFiles('lake-manifest.json', 'lakefile.toml', 'lean-toolchain') }}-${{ github.run_id }}
+          restore-keys: |
+            lake-pkgs-${{ hashFiles('lake-manifest.json', 'lakefile.toml', 'lean-toolchain') }}-
+      - name: Fetch Mathlib cache
+        run: |
+          lake update || true
+          lake exe cache get
+      - name: Build
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+      - name: Save lake packages cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/packages
+          key: lake-pkgs-${{ hashFiles('lake-manifest.json', 'lakefile.toml', 'lean-toolchain') }}-${{ github.run_id }}
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
