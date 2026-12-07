@@ -78,7 +78,7 @@ theorem mk_E [WellFoundedLT S] (X : Set S) (hc : X.Countable) (hi : X.Infinite) 
   have hinf : (E X).Infinite := by
     obtain ⟨a, haX, hmin⟩ : ∃ a ∈ X, ∀ y ∈ X, a ≤ y :=
       ⟨wellFounded_lt.min X hi.nonempty, wellFounded_lt.min_mem _ _,
-        fun y hy => not_lt.mp (wellFounded_lt.not_lt_min _ _ hy)⟩
+        fun y hy => not_lt.mp (wellFounded_lt.not_lt_min X hi.nonempty hy)⟩
     have hi' : (X \ {a}).Infinite := hi.diff (Set.finite_singleton a)
     haveI := hi'.to_subtype
     refine Set.infinite_of_injective_forall_mem
@@ -88,14 +88,12 @@ theorem mk_E [WellFoundedLT S] (X : Set S) (hc : X.Countable) (hi : X.Infinite) 
       exact Subtype.ext (congrArg (fun p : Edge S => p.1.2) h)
     · intro y
       exact ⟨haX, y.2.1⟩
-  haveI := hcount.to_subtype
-  haveI := hinf.to_subtype
+  have := hcount.to_subtype
+  have := hinf.to_subtype
   exact Cardinal.mk_eq_aleph0 _
 
 theorem pairEmbed_apply {x y : S} (h : x < y) : (pairEmbed h) 0 = x ∧ (pairEmbed h) 1 = y := by
-  constructor
-  · first | rfl | simp [pairEmbed]
-  · first | rfl | simp [pairEmbed]
+  ⟨rfl, rfl⟩
 
 end ErdosLean.E603
 
@@ -146,12 +144,10 @@ theorem erdos_603 :
       obtain ⟨i, rfl⟩ : ∃ i, f (g i) = u := hu
       obtain ⟨j, rfl⟩ : ∃ j, f (g j) = v := hv
       have hij : g i < g j := f.lt_iff_lt.mp huv
-      have hp := pairEmbed_apply (f.strictMono hij)
       calc c ⟨(f (g i), f (g j)), huv⟩
           = c ⟨((pairEmbed (f.strictMono hij)) 0, (pairEmbed (f.strictMono hij)) 1),
               (pairEmbed (f.strictMono hij)).strictMono (by decide)⟩ := by
             congr 1
-            exact Subtype.ext (Prod.ext hp.1.symm hp.2.symm)
         _ = b := hf hij
     intro x hx y hy
     rw [H x hx, H y hy]
