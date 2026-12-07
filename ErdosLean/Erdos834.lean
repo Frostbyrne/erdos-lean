@@ -252,7 +252,7 @@ theorem erdos_834_i :
     intro hy'
     exact hc y hy' hy
   have := Finset.card_le_card hsub
-  rw [Finset.card_sdiff (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin,
+  rw [Finset.card_univ_diff, Fintype.card_fin,
     Finset.card_pair (by simp [Fin.ext_iff])] at this
   omega
 
