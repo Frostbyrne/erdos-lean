@@ -28,6 +28,9 @@ jobs:
         run: |
           set -o pipefail
           lake build 2>&1 | tee build.log
+      - name: Axioms report
+        if: always()
+        run: grep -A3 "depends on axioms" build.log || true
       - name: Save lake packages cache
         if: always()
         uses: actions/cache/save@v4
