@@ -1,0 +1,21 @@
+name: search-677
+on:
+  workflow_dispatch:
+    inputs:
+      N: {required: true, default: "10000000"}
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 2
+      matrix:
+        kr: ["3 24", "25 40"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O2 -o s677 search/erdos677/s677.c -lm
+      - name: control (must print ctrl_overlap_pairs=98, brute agrees)
+        run: ./s677 2000 3 12 ctrl 2>/dev/null && python3 search/erdos677/brute.py 2000 12
+      - run: /usr/bin/time -v ./s677 ${{ inputs.N }} ${{ matrix.kr }} 2> err.txt | tee out.txt; tail -25 err.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: "out-${{ strategy.job-index }}", path: "out.txt"}
