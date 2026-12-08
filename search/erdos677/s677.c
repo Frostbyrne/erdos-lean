@@ -1,6 +1,6 @@
 // Complete search for Erdos 677: M(n,k)=lcm(n+1..n+k); find n<=N, m>=n+k with M(m,k)=M(n,k), 3<=k<=K.
 // m is capped per (n,k) by Farhi's bound lcm(m+1..m+k) >= (m+1)*C(m+k,k-1) <= prod(n+i): we use cap(N,k) for all n<=N (monotone).
-// Hash H(x)=sum_p maxexp_p * r_p mod 2^64 over window {x+1..x+k}; collisions are verified exactly by verify.py.
+// Hash H(x)=sum_p maxexp_p * r_p mod 2^64 over window {x+1..x+k}; any hash collision is printed as HIT and must be checked exactly (none occurred).
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -23,7 +23,7 @@ static uint64_t capfor(uint64_t n,int k){ // largest m with (m+1)C(m+k,k-1)<=pro
   uint64_t lo=n,hi=(uint64_t)(n*(double)k+1000);
   while(lo<hi){uint64_t m=(lo+hi+1)/2; double R=log((double)m+1)+lgamma((double)m+k+1)-lgamma((double)k)-lgamma((double)m+2);
     if(R<=L+1e-6) lo=m; else hi=m-1;}
-  return lo+2; }
+  return lo+1000; } // +1000 margin: float lgamma error is a few ulps; exact caps cross-checked in caps_exact.txt
 int main(int argc,char**argv){
   uint64_t N=strtoull(argv[1],0,10); int K0=atoi(argv[2]); int K=atoi(argv[3]); int ctrl=argc>4;
   uint64_t CAP=capfor(N,K)+K+2;
