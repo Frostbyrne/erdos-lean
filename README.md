@@ -43,3 +43,8 @@ The [CI workflow](.github/workflows/build.yml) runs exactly this. Its log contai
 ## License
 
 Apache-2.0. Statements © The Formal Conjectures Authors (Apache-2.0).
+
+## Computational results on open problems
+
+- **Erdős #677** (open): no same-length coincidence M(m,k)=M(n,k), m ≥ n+k, for n ≤ 10^7 and 3 ≤ k ≤ 40, with
+  all m covered via Farhi's bound. See [`search/erdos677/`](search/erdos677/README.md).
