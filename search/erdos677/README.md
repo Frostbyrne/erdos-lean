@@ -37,3 +37,24 @@ first systematic search reported for the same-length equation.
 - This is a finite verification. It does not prove the conjecture.
 - The result is not Lean-certified: the range is too large for kernel `decide`.
 - Produced by an AI agent (Claude), and verified by a separate AI agent plus brute-force controls.
+
+## Side question: M(n,k) = M(m,l) with l ≠ k
+
+Erdős also asked how many solutions M(n,k) = M(m,l) have with m ≥ n+k and l > 1. He expected very few, and
+none with l ≥ k.
+
+**Result.** For all 1 ≤ n ≤ 50,000, 2 ≤ k ≤ 20 and 2 ≤ l ≤ 6 with l ≠ k, the complete list of solutions is:
+
+```
+M(4,3) = M(13,2)      M(3,4) = M(19,2)       (Erdős)
+M(8,4) = M(43,2)      M(153,3) = M(1363,2)   (forum, Apr 2026)
+M(1,6) = M(2,5) = M(19,2) = 420              (same value as M(3,4) = M(19,2))
+```
+
+There are no new solutions, and in particular none with l ≥ k in this range. The search is complete in m.
+For each l, P(m) = (m+1)⋯(m+l) equals g·M(m,l), where g divides the product of the pairwise gcds
+gcd(m+i, m+j), and each of those divides j−i. So g divides D_l = ∏_{i<j}(j−i). The search therefore solves
+P(m) = g·M(n,k) for every divisor g of D_l, using an exact integer l-th root, and then confirms M(m,l)
+exactly (`cross677.py`, `cross_50000_20_6.txt`, 909 s on one core).
+
+The known solutions above were all recovered, which serves as the positive control.
