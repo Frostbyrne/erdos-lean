@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: gcc -O2 -w -o g475 search/erdos475/g475.c && gcc -O2 -w -DSEEN0=1ULL -DQUIET=1 -o g475neg search/erdos475/g475.c
-      - name: negative control (p=17 zero-sum classes must fail: expect failures=260)
+      - name: "negative control (p=17 zero-sum classes must fail, expect failures=260)"
         run: ./g475neg 17 1 16 3 0 1 | tee ctrl.txt; grep -q "failures=260" ctrl.txt
       - name: shards
         run: |
