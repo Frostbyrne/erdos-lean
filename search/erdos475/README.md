@@ -20,7 +20,7 @@ ordering, so with the known cases, every A of every size works.
 | 29 | 6,847,424 | 6,847,424 | 0 | local |
 | 31 | 29,321,201 | 29,321,201 | 0 | local |
 | 37 | 1,846,608,386 | 1,846,608,386 | 0 | [Actions run 48192383881](https://github.com/Frostbyrne/erdos-lean/actions/runs/48192383881), 16 shards |
-| 41 | 27,259,817,918 expected | | | in progress |
+| 41 | 27,259,817,918 expected | | | not completed (jobs exceeded the 30-min limit; run cancelled) |
 
 We could find no previously reported exhaustive prime-by-prime verification. Archdeacon–Dinitz–Mattern–Stinson
 made computer checks of the related Alspach conjecture in small cyclic groups.
