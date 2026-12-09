@@ -48,3 +48,4 @@ Apache-2.0. Statements © The Formal Conjectures Authors (Apache-2.0).
 
 - **Erdős #677** (open): no same-length coincidence M(m,k)=M(n,k), m ≥ n+k, for n ≤ 10^7 and 3 ≤ k ≤ 40, with
   all m covered via Farhi's bound. See [`search/erdos677/`](search/erdos677/README.md).
+- **Erdős #475** (Graham's rearrangement conjecture): verified exhaustively for all primes p ≤ 37 (p = 41 in progress); the general case is proved only for sufficiently large p, with no explicit threshold. See [`search/erdos475/`](search/erdos475/README.md).
