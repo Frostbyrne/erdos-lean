@@ -1,5 +1,7 @@
 # erdos-lean — machine-checked proofs of solved Erdős problems
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011705.svg)](https://doi.org/10.5281/zenodo.25011705)
+
 Complete Lean 4 / Mathlib proofs (no `sorry`, no `native_decide`, only the standard axioms
 `propext`, `Classical.choice`, `Quot.sound`) of Erdős problems whose statements are taken
 **verbatim** from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
