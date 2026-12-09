@@ -4,7 +4,7 @@ Conjecture ([Erdős #475](https://www.erdosproblems.com/475), Graham 1971): for 
 A ⊆ F_p \ {0} has an ordering a_1, …, a_t whose partial sums a_1, a_1+a_2, …, a_1+⋯+a_t are pairwise
 distinct.
 
-- **Already proved:** for |A| ≤ 12 (Costa–Pellegrini), for |A| ≥ p−3 (Hicks–Ollis–Schmitt), and for all
+- **Already proved:** for |A| ≤ 12 (Costa–Pellegrini [CoPe20], as cited on the problem page), for |A| ≥ p−3 (Hicks–Ollis–Schmitt), and for all
   *sufficiently large* p, by combining the small-, medium-, large- and very-large-set theorems of 2024–2026.
   None of those has an explicit threshold.
 - **Open for small primes:** only 13 ≤ |A| ≤ p−4, which first occurs at p = 17.
@@ -40,9 +40,20 @@ made computer checks of the related Alspach conjecture in small cyclic groups.
    classes whose sum is 0. For p = 17 it reports 260 failures, and an independent Python orbit enumeration
    finds 260 zero-sum classes.
 
+## Independent verification
+
+A separate agent audited the method and confirmed it:
+- **Reduction, generation and sharding** reviewed for correctness. Dumping every representative at
+  p = 19, with 1 shard and with 4, gives exactly the 14,601 unit orbits found by brute force.
+- **Every returned ordering** was re-checked for p ≤ 23 (4,115, 14,601 and 190,745 of them). None was bad.
+- **An independent Python checker** (orbits by direct multiplication, no necklaces) matched the Burnside
+  counts for every t at p = 17, 19 and 23. A random sample of 3,000 sets each at p = 29, 31 and 37 had no
+  failures.
+- **The p = 37 artifacts were re-summed** to exactly 1,846,608,386.
+
 ## Limitations
 
 - This is a finite verification. The orderings are found by search, but they aren't stored as a
-  certificate. Re-running `g475` reproduces them deterministically.
+  certificate. Re-running `g475` with identical arguments reproduces them; the RNG state carries across sets within a shard.
 - Not Lean-certified.
 - Produced by an AI agent (Claude).

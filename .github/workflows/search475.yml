@@ -23,7 +23,10 @@ jobs:
       - name: shards
         run: |
           P=${{ inputs.p }}; K=${{ inputs.shards_per_job }}; NJ=${{ inputs.total_jobs }}; NS=$((K*NJ))
-          for s in $(seq 0 $((K-1))); do ./g475 $P 13 $((P-4)) 8 $(( ${{ matrix.j }}*K + s )) $NS > out_$s.txt & done; wait
+          pids=""; for s in $(seq 0 $((K-1))); do ./g475 $P 13 $((P-4)) 8 $(( ${{ matrix.j }}*K + s )) $NS > out_$s.txt & pids="$pids $!"; done
+          for pid in $pids; do wait $pid; done   # fails the step if any shard crashed
           cat out_*.txt | tee result.txt
+          test "$(grep -c 'failures=0$' result.txt)" -eq "$K"   # every shard finished with zero failures
+          ! grep -qE 'COUNTEREXAMPLE|UNDECIDED' result.txt
       - uses: actions/upload-artifact@v4
         with: {name: "p${{ inputs.p }}-job${{ matrix.j }}", path: result.txt}
