@@ -8,7 +8,7 @@
 
 Venue: teorth/erdosproblems CONTRIBUTING says search bounds belong in the commentary on erdosproblems.com,
 and gives the email address below for that. The forum requires an account.
-Blocked: the Gmail connector session had expired, so this could not be sent and earlier mail to this
+SENT 2026-12-08 by monitor (checked sent mail first: none). Previously blocked: the Gmail connector session had expired, so this could not be sent and earlier mail to this
 address could not be checked. Before sending, check `in:sent to:erdosproblemsonline@gmail.com` so that
 sibling sessions don't send duplicates.
 
