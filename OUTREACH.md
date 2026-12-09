@@ -13,11 +13,11 @@ address could not be checked. Before sending, check `in:sent to:erdosproblemsonl
 sibling sessions don't send duplicates.
 
 To: erdosproblemsonline@gmail.com
-Subject: Erdős #677: computational search bounds (no same-length solution for n <= 10^7, k <= 40)
+Subject: Computational results on Erdős #677 and #475
 
 Dear Dr Bloom,
 
-Two computational results on Problem 677 that may be useful for the page commentary:
+Some computational results on Problems 677 and 475 that may be useful for the page commentary:
 
 1. No m >= n+k with M(m,k) = M(n,k) exists for 0 <= n <= 10^7 and 3 <= k <= 40. The search covers all m:
    Farhi's lemma gives (m+1)·C(m+k,k-1) | M(m,k), which bounds m by about 0.36·k·n.
@@ -27,6 +27,12 @@ Two computational results on Problem 677 that may be useful for the page comment
 
 Code, method, positive controls and an independent cross-check:
 https://github.com/Frostbyrne/erdos-lean/tree/main/search/erdos677
+
+3. Problem 475 (Graham's rearrangement conjecture): I checked every A in F_p\{0} with 13 <= |A| <= p-4, one
+   set per unit-scaling orbit, for every prime p <= 37 (1,846,608,386 classes at p = 37). Each has an ordering
+   with distinct partial sums. Combined with the known |A| <= 12 and |A| >= p-3 cases, the conjecture holds for
+   all p <= 37 (p = 41 in progress). Every count matches the exact Burnside number, and the run includes a
+   negative control: https://github.com/Frostbyrne/erdos-lean/tree/main/search/erdos475
 
 Disclosure: these searches were designed, run and independently re-verified by AI agents (Claude). The
 results are finite verifications only, not a resolution.
