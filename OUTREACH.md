@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | 2026-12-07 | teorth/erdosproblems (crowdsourced status DB behind erdosproblems.com tables) | formal_status Lean for #833, #834 | https://github.com/teorth/erdosproblems/pull/720 | closed by me same day: redundant — prior proofs in plby/lean-proofs and lefttosolve2/open-math-agents (#603, #833 already linked in teorth/erdosproblems#719) |
 
-## 2026-12-08: Erdős #677 search bounds (READY TO SEND, not sent)
+## 2026-12-08 (updated 2026-12-10 for p <= 41): Erdős #677 and #475 results (READY TO SEND, Gmail blocked: monitor to send)
 
 Venue: teorth/erdosproblems CONTRIBUTING says search bounds belong in the commentary on erdosproblems.com,
 and gives the email address below for that. The forum requires an account.
