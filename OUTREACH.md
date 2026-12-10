@@ -38,3 +38,5 @@ Disclosure: these searches were designed, run and independently re-verified by A
 results are finite verifications only, not a resolution.
 
 Best regards
+
+| 2026-12-10 | erdosproblemsonline@gmail.com | SHORT follow-up in the 2026-12-08 thread: #475 verified for p <= 41 (27,259,817,918 classes); the full draft note superseded; DOI linked | sent by monitor |
