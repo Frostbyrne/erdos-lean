@@ -11,7 +11,7 @@ distinct.
 
 ## Result
 
-**The conjecture holds for every prime p ≤ 37.** Every A ⊆ F_p \ {0} with 13 ≤ |A| ≤ p−4 has a valid
+**The conjecture holds for every prime p ≤ 41.** Every A ⊆ F_p \ {0} with 13 ≤ |A| ≤ p−4 has a valid
 ordering, so with the known cases, every A of every size works.
 
 | p | Classes checked (13 ≤ t ≤ p−4) | Exact Burnside count | Failures | Where |
@@ -20,7 +20,7 @@ ordering, so with the known cases, every A of every size works.
 | 29 | 6,847,424 | 6,847,424 | 0 | local |
 | 31 | 29,321,201 | 29,321,201 | 0 | local |
 | 37 | 1,846,608,386 | 1,846,608,386 | 0 | [Actions run 48192383881](https://github.com/Frostbyrne/erdos-lean/actions/runs/48192383881), 16 shards |
-| 41 | 27,259,817,918 expected | | | not completed (jobs exceeded the 30-min limit; run cancelled) |
+| 41 | 27,259,817,918 | 27,259,817,918 | 0 | [Actions run 48549622792](https://github.com/Frostbyrne/erdos-lean/actions/runs/48549622792), 512 shards (D = 22) |
 
 We could find no previously reported exhaustive prime-by-prime verification. Archdeacon–Dinitz–Mattern–Stinson
 made computer checks of the related Alspach conjecture in small cyclic groups.
@@ -50,6 +50,21 @@ A separate agent audited the method and confirmed it:
   counts for every t at p = 17, 19 and 23. A random sample of 3,000 sets each at p = 29, 31 and 37 had no
   failures.
 - **The p = 37 artifacts were re-summed** to exactly 1,846,608,386.
+
+### p = 41 audit
+
+A second independent agent audited the p = 41 run:
+- **Shards:** all 512 present exactly once. Each has failures = 0 and dfs_needed = 0, and the total equals
+  Burnside exactly.
+- **Provenance:** the run's commit has the same `g475.c` as the current file, and the logs confirm the
+  arguments (p = 41, t = 13–37, D = 22, NS = 512).
+- **Sharding:** the partition was re-checked by dumping every representative at p = 29 with the production
+  settings and canonicalising it. The 6,847,424 orbits were all distinct and complete, with none duplicated.
+- **Spot check:** an independent Python solver verified 2,437 sets at p = 41 (random sets, arithmetic
+  progressions, intervals, symmetric sets and zero-sum sets) with no failures.
+
+Earlier p = 41 attempts with shallow sharding (D = 8) were unbalanced, hit the 30-minute job limit and were
+cancelled. They are not counted.
 
 ## Limitations
 
