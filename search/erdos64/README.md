@@ -8,3 +8,8 @@ from a canonical start vertex.
 
 **Result (2026-12-10):** every simple cubic I-graph with n ≤ 200 (at most 400 vertices) contains a
 cycle of length 2^m. No case ran out of budget. As expected, the problem is not settled.
+
+**Voltage lifts (2026-12-10):** `lifts.py` builds random Z_m voltage lifts of K4, K3,3, Petersen, Heawood,
+Möbius–Kantor, Pappus and Desargues, with voltages 0 on a spanning tree and m chosen so the lift has at
+most 600 vertices. It keeps the simple, connected lifts of girth ≥ 5, and `lift.c` checks them. Of 3,737
+lifts, every one contains a cycle of length 2^m. No case ran out of budget.
