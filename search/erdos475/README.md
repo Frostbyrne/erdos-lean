@@ -11,7 +11,7 @@ distinct.
 
 ## Result
 
-**The conjecture holds for every prime p ≤ 41.** Every A ⊆ F_p \ {0} with 13 ≤ |A| ≤ p−4 has a valid
+**The conjecture holds for every prime p ≤ 43.** Every A ⊆ F_p \ {0} with 13 ≤ |A| ≤ p−4 has a valid
 ordering, so with the known cases, every A of every size works.
 
 | p | Classes checked (13 ≤ t ≤ p−4) | Exact Burnside count | Failures | Where |
@@ -21,6 +21,7 @@ ordering, so with the known cases, every A of every size works.
 | 31 | 29,321,201 | 29,321,201 | 0 | local |
 | 37 | 1,846,608,386 | 1,846,608,386 | 0 | [Actions run 48192383881](https://github.com/Frostbyrne/erdos-lean/actions/runs/48192383881), 16 shards |
 | 41 | 27,259,817,918 | 27,259,817,918 | 0 | [Actions run 48549622792](https://github.com/Frostbyrne/erdos-lean/actions/runs/48549622792), 512 shards (D = 22) |
+| 43 | 104,300,983,649 | 104,300,983,649 | 0 | [Actions run 48610038910](https://github.com/Frostbyrne/erdos-lean/actions/runs/48610038910), 2,048 shards in 256 jobs |
 
 We could find no previously reported exhaustive prime-by-prime verification. Archdeacon–Dinitz–Mattern–Stinson
 made computer checks of the related Alspach conjecture in small cyclic groups.
@@ -62,6 +63,18 @@ A second independent agent audited the p = 41 run:
   settings and canonicalising it. The 6,847,424 orbits were all distinct and complete, with none duplicated.
 - **Spot check:** an independent Python solver verified 2,437 sets at p = 41 (random sets, arithmetic
   progressions, intervals, symmetric sets and zero-sum sets) with no failures.
+
+### p = 43 audit
+
+Audited on 2026-12-14 by a separate agent (the monitor session), which did not run the search:
+- **Shards:** all 2,048 present exactly once, all with the header p = 43, g = 3, t = 13–39. Each has
+  failures = 0 and dfs_needed = 0, and the total, 104,300,983,649, equals the exact Burnside count.
+- **Provenance:** `g475.c` at the run's commit (804464d) is identical to the current file.
+- **Spot check:** an independent Python solver (randomised greedy, then budgeted DFS) ordered 1,608 sets at
+  p = 43 and re-checked every ordering: 1,500 random sets with 13 ≤ |A| ≤ 39, plus arithmetic progressions
+  with differences 1, 2 and 5 and further random sets for each size. None failed. A first version of this
+  checker reported unresolved sets because of a bug (its DFS budget was shared across all sets); the
+  corrected version resolved every set.
 
 Earlier p = 41 attempts with shallow sharding (D = 8) were unbalanced, hit the 30-minute job limit and were
 cancelled. They are not counted.
