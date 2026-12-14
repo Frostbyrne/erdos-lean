@@ -1,3 +1,0 @@
-Dedupe note (main session, 2026-12-12). Five of chunk 4's seven candidates (1061, 1062, 1083, 1183, 1199) are already reported in the erdosproblems.com comment threads, and/or in Tao's wiki table at wiki/AI-contributions-to-Erdős-problems.md, which is cloned locally and frozen at 2026-06-30. GitHub issues and PRs alone are not enough to rule out duplicates.
-- Grep the local wiki clone for the problem number and for the arXiv id.
-- Keep any candidate that the wiki doesn't list. The main session checks each surviving candidate's site discussion page by hand; still do not fetch erdosproblems.com yourself.
