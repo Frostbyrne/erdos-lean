@@ -1,0 +1,71 @@
+# Copy to .github/workflows/e699ext.yml in the hosting repo (paths assume the code lives in 699ext/).
+# Plan: 1 controls job, then 16 search jobs (max 2 concurrent), each running 4 shards of 64 on 4 vCPUs,
+# then 1 aggregate job.  Never more than 2 jobs at once; each job well under 25 minutes.
+name: erdos699-i3-ext
+on:
+  workflow_dispatch:
+    inputs:
+      N: {default: "1e24"}
+      nshards: {default: "128"}
+env:
+  DIR: search/erdos699/ext
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev && pip install numpy
+      - run: cd $DIR && gcc -O2 -Wall -o e699ext e699ext.c -lgmp -lm
+      - name: "control (a): 3 dropped from S reproduces 3^k+1 failures, n <= 2e5, no filter"
+        run: |
+          cd $DIR && ./e699ext -N 2e5 -filter none -no3 > a.txt; cat a.txt
+          test "$(grep -o '^LOWDIGIT n=[0-9]*' a.txt | cut -d= -f2 | tr '\n' ' ')" = "28 244 2188 19684 177148 "
+      - name: "control (b): old filter A^3<=2.4n, N=1e18: 4,173,061 candidates, 0 solutions (4 shards in parallel)"
+        run: |
+          cd $DIR && for s in 0 1 2 3; do ./e699ext -N 1e18 -filter old -nshards 4 -shard $s > b$s.txt 2>/dev/null & done; wait
+          python3 aggregate.py ./e699ext 1e18 old 4 b0.txt b1.txt b2.txt b3.txt | tee b.txt
+          grep -q 'candidates=4173061 (global 4173061) lowdigit=0' b.txt
+      - name: "control (c): d-form search == direct j-form brute force, n <= 1e5, no filter"
+        run: |
+          cd $DIR
+          python3 compare.py 100000 true > c1.txt & python3 compare.py 100000 no3 > c2.txt &
+          python3 compare.py 100000 pmin=13 > c3.txt & python3 compare.py 30000 pmin=7 > c4.txt & wait
+          cat c?.txt; test "$(cat c?.txt | grep -c '^CONTROL_C .* PASS')" = 4
+      - name: "factor/primality cross-check vs pure Python; verifier self-test"
+        run: cd $DIR && python3 partscheck.py ${{ inputs.N }} 20000 11 && python3 verify.py --selftest
+  search:
+    needs: controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        job: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - run: cd $DIR && gcc -O2 -Wall -o e699ext e699ext.c -lgmp -lm
+      - run: |
+          cd $DIR
+          for i in 0 1 2 3; do s=$(( ${{ matrix.job }} * 4 + i ))
+            ./e699ext -N ${{ inputs.N }} -nshards ${{ inputs.nshards }} -shard $s > out_$s.txt 2> err_$s.txt & done
+          wait; tail -n 3 out_*.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: "shards-${{ matrix.job }}", path: "${{ env.DIR }}/out_*.txt"}
+  aggregate:
+    needs: search
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - run: cd $DIR && gcc -O2 -Wall -o e699ext e699ext.c -lgmp -lm
+      - uses: actions/download-artifact@v4
+        with: {path: shards, pattern: "shards-*", merge-multiple: true}
+      - run: cd $DIR && python3 aggregate.py ./e699ext ${{ inputs.N }} new ${{ inputs.nshards }} $GITHUB_WORKSPACE/shards/out_*.txt | tee result.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: result, path: "${{ env.DIR }}/result.txt"}

@@ -1,0 +1,2 @@
+SUMMARY N=1000000000000000000 nmin=8 filter=old no3=0 pmin=3 shard=0/1 global_candidates=4173061 candidates=4173061 lowdigit_solutions=0 full_solutions=0 combos=15760827 maxcombos=48 rho_iters=3951523629 nondet_primality=0 xorhash=751b167bc033d740 sumhash=33cb3a66a9487a58 cpu=759.83s
+exit=0
