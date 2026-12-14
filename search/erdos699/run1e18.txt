@@ -1,0 +1,2 @@
+N=1000000000000000000 candidates=4173061 lowdigit_solutions=0
+nice -n 19 ./i3search 1000000000000000000  313.20s user 0.31s system 96% cpu 5:24.88 total

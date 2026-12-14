@@ -1,0 +1,2 @@
+N=300000 counterexamples=0
+nice -n 19 ./bf 300000  129.50s user 0.04s system 99% cpu 2:10.17 total
