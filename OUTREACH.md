@@ -47,3 +47,26 @@ Best regards
 - **What a human must do:** read each problem's discussion thread (https://www.erdosproblems.com/forum/discuss/N) for every entry in search/LITERATURE.md marked "site thread unchecked" before submitting.
 - **Why this matters:** in the first 7 candidates checked by hand, 5 were already reported in those threads.
 | 2026-12-14 | erdosproblemsonline@gmail.com | Final short follow-up in the 2026-12-08 thread: #475 verified for p <= 43 (104,300,983,649 classes, audited by the monitor); says no more updates unless something changes | sent by monitor |
+
+## 2026-12-14: Erdős #699, case i = 3 (READY TO SEND, Gmail blocked: monitor to send as a short reply in the existing thread)
+
+The forum has suspended new comments, so per teorth/erdosproblems CONTRIBUTING this goes to the maintainer's email.
+
+Subject: Erdős #699: the case i = 3
+
+Dear Dr Bloom,
+
+A short note on Problem 699, case i = 3 (whether gcd(C(n,3), C(n,j)) can be a power of 2 for 4 <= j <= n/2).
+
+Applying Kummer's theorem to the lowest digits of n, n-1 and n-2 gives the following. Any such counterexample
+needs 4 | n, and the odd part A of n (with one factor of 3 removed) must satisfy A^3 <= n^3/(2√3(n-1)(n-2)),
+which is O(n^{1/3}). So no counterexample exists for odd n or for n ≡ 2 mod 4. An exhaustive search of the
+remaining candidates finds none with n <= 10^18. The previous computational range was 10^7.
+
+Proof, code and an independent verification:
+https://github.com/Frostbyrne/erdos-lean/tree/main/search/erdos699
+
+Disclosure: this was derived and checked by AI agents (Claude), with a separate agent verifying the proof
+and the computation. It is a partial result only.
+
+Best regards
