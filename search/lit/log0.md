@@ -1,0 +1,132 @@
+# Chunk 0 coverage log
+
+## Methods common to all 99 problems
+- **(a) fc docstring and formal statement read.** I extracted all 99 and read the relevant ones in full for every candidate.
+- **(b) Problem-number match against an arXiv corpus.** I built a corpus of 509 arXiv records whose title, abstract or comments contain "Erdős problem(s)", "Erdos problem", "problem/question/conjecture of Erdős" or "erdosproblems" (arXiv search UI, 2026-12-10), then pattern-matched "Problem N" / "#N" / "erdosproblems.com/N" against the chunk numbers. Hits: 32, 168, 30 (Lean only), 66 (a Chung-list number, not ours).
+- **(c) Keyword search per problem.** One arXiv search per problem: "Erdős" plus the problem's key phrase, newest first, top 50. I screened every 2025–26 title; the deduped list was about 460 papers.
+- **(d) Issue/PR dump.** I dumped all teorth/erdosproblems issues (104) and PRs (521) and matched the titles against the chunk; I also ran targeted gh searches for every candidate.
+- **(e) Wiki grep.** I grepped the local wiki clone (frozen 2026-06-30) for every candidate number, arXiv id and author name. None are listed.
+- **(f) OpenAI Math Release scan.** I screened the 767 titles in the openai/math preprints directory and read those relevant to the chunk.
+
+**Limitation:** the shared WebSearch budget ran out after about 12 Google-style searches, so the per-problem "erdosproblems.com/N" web searches were done only for 9, 12, 15, 17, 18, 25, 28, 50, 85, 82, 120 and 156/161. For the rest, coverage relies on (b), (c) and (f).
+
+Depth key: **D** = deep (full-text theorem read), **Q** = quick (searches plus screening of abstracts or titles), **S** = skipped beyond the common methods.
+
+## Per problem
+- 3 S: already solved via the OpenAI Lean proof ("open (Lean)", PR #507; OAI26 credited in fc).
+- 5 Q: kw "prime gaps limit points" gave 1 hit. The OAI "Positive lower density of large prime gaps" preprint was read (abstract and intro); it does not give S = [0,∞]. No match.
+- 9 Q: web search plus kw. Only Crocker/Romanoff-type results (2503.22700, 2606.30188). No match.
+- 10 Q: kw (39 hits). No match.
+- 11 Q: kw. No match.
+- 12 Q: web plus kw (0 hits). Parts i and ii are already solved via the DeepMind Lean proofs, per fc. No match.
+- 15 Q: web. Only Tao 2023 (conditional on prime tuples) and 2505.06242 (Hölder continuity). No match.
+- 17 Q: web plus kw. Only BES99 and Elsholtz03. No match.
+- 18 Q: web plus kw. See near-miss N3 (Campbell 2612.01830). Hughes 2609.10902 gives h(n!) ≤ (2log2+o(1)) n/log n, which is progress only. No match.
+- 20 D: OpenAI "An exponential bound for sunflowers" (24 Nov 2026) proves the problem, but it is **already reported**: PR #562 (open) links the Lean proof. Bucić–He–Lee 2610.26686 is the Erdős–Szemerédi sunflower conjecture, a different problem; 2609.18995 (bounded VC dimension) is a special case not named in the problem.
+- 25 Q: web plus kw. No match.
+- 28 Q: web plus kw (0 hits). No match.
+- 30 Q: kw (11 hits). Only Lean infrastructure (2605.03274), O'Bryant on generalised Sidon sets, and 2606.17487 (Sidon subsets of the squares, a different problem). No match.
+- 32 D: **candidate C6** (Radomskii 2610.14127).
+- 33 Q: kw (1 hit). No match.
+- 36 Q: issue #557 (certified bounds) and the wiki (AlphaEvolve, GPT-5.5 Pro) already cover the bound improvements; the problem is not resolved. No match.
+- 39 Q: kw. O'Bryant 2606.28651 (g-Golomb rulers, liminf bounds) is not an answer. No match.
+- 40 Q: kw. No match.
+- 41 Q: kw (0 hits). No match.
+- 44 Q: kw. Niu 2604.25214 is withdrawn (Mueller MathOverflow answer) and concerns perfect-difference-set extension, a different problem (Alexeev–Mixon); see N6. No match.
+- 50 Q: web plus kw. 2603.11196 is about shifted primes, a different function. No match.
+- 51 Q: kw. OAI "Totient fibers" proves the Erdős conjecture C = 1, a different problem. No match.
+- 52 Q: kw. The real sum-product disproofs (2607.20525 and a human disproof) concern the real variant, which the site has already updated (yaml 2026-05-28; the wiki lists #52 variant entries). The integer question stays open. No match.
+- 60 Q: kw. 2610.39595 (the number of C4-free graphs) is a different question. No match.
+- 61 D: see near-miss **N1** (Erdős–Hajnal for all paths). Not a candidate.
+- 65 D: **candidate C5** (Montgomery–Milojević–Pokrovskiy–Sudakov 2609.26401).
+- 66 Q: kw. 2603.03472 and 2607.16613 are other Erdős–Nathanson / Sárközy–Sós questions. No match.
+- 68 Q: kw (0 hits). No match.
+- 70 Q: kw. No match.
+- 75 Q: kw (0 hits). No match.
+- 77 Q: kw. 2612.04894 (a new upper bound for R(n,n)) is progress only. No match.
+- 78 Q: kw. No match.
+- 80 Q: kw. Chen–Ma–Wang 2605.02652 (books vs triangles near n/6) does not address f_c(n) ≫ log n. No match.
+- 82 Q: web plus kw. Dyson–McKay 2604.08215 gives an upper bound F(n) ≤ (√(2e)+o(1))√n, but the problem asks whether F(n)/log n → ∞; Levy 2608.08169 is conditional. No match; see N7.
+- 85 Q: web plus kw. Issue #457 (corrections). No match.
+- 86 Q: kw (0 hits). No match.
+- 87 Q: kw. No match.
+- 89 Q: kw. Distinct-distance results in R³ and finite fields only; OAI "weak pinned planar distance" gives n^{1−ε} for most pins, which is not the n/√log n question. No match.
+- 91 Q: kw. No match.
+- 98 Q: kw. No match.
+- 99 Q: kw. No match.
+- 100 Q: kw. Ho 2604.15305 (a dimension-free variant, explicitly a variant; to appear in DCG) and 2512.14251 are not answers; see N6. No match.
+- 101 Q: kw. No match.
+- 102 Q: kw. No match.
+- 103 Q: kw. No match.
+- 104 Q: kw. No match.
+- 111 Q: kw. Already "open (Lean)" via the Plasma Lean proof. No match.
+- 120 D: **candidate C10** (OpenAI dyadic/geometric, Jiang–Xi 2610.11449, Iosevich–Yavicoli 2611.02454). Yip 2611.14056 solves the similarity problem "in the large", a different problem; 2611.19824 (polynomials and analytic maps) and 2604.01493 (Falconer lattice sets) are partial. The wiki's #120 rows are March 2026 variant results only.
+- 124 Q: kw. Fan 2607.14071 is credited in fc. Guo 2612.09355 is the Burr–Erdős perturbed-sequences problem (different); 2609.25107 is Problem 348. No match.
+- 130 Q: kw. Already "open (Lean)". No match.
+- 138 Q: kw. CFS26, Tsoukalas et al. and OAI26 are credited in fc; the problem is "open (Lean)". No match.
+- 141 Q: kw. No match.
+- 142 D: **candidate C7** (OpenAI quasipolynomial bounds give the o(N/log N) variant).
+- 145 Q: kw. No match.
+- 148 Q: kw. OAI "Short Egyptian fractions" claims log log F(k) ≍ k; see N4 (progress, not Θ). No match.
+- 153 Q: kw (0 hits). No match.
+- 155 Q: kw. No match.
+- 156 D: **candidate C8**. The Hexagon preprint is already in the pipeline via PR #736 (Lean link).
+- 158 Q: kw. 2606.17487 covers B2[g] sets in the squares, a different problem. No match.
+- 159 Q: kw. OAI "Cycle–clique Ramsey numbers" covers R(C_m,K_n) only for m ≥ n, so not C4 vs K_n. No match.
+- 160 Q: kw. No match.
+- 161 D: **candidate C3** (Mubayi 2611.33108).
+- 162 Q: kw. No match.
+- 165 Q: kw. OAI "Sharp log exponents for fixed off-diagonal Ramsey" covers s ≥ 6, not R(3,k). No match.
+- 168 D: **candidate C9** (Li–Li–Yang 2612.11149).
+- 170 Q: issue #571 (anonymous preprint claim) is already reported; 2611.22656 is about Golomb rulers, a different problem. No match.
+- 172 S: already "open (Lean)" via OAI.
+- 173 S: already "open (Lean)" via Plasma.
+- 174 D: **candidates C1** (Pálvölgyi 2609.23327) and **C2** (OpenAI classification).
+- 181 S: already "open (Lean)" via OAI.
+- 184 D: **candidate C4** (Kim 2610.07840); the problem is already "open (Lean)" via OAI.
+- 188 Q: issue #702 (improved upper bound) is already reported; 2606.17194 (ℓ_2 vs ℓ_6330) is progress only. No match.
+- 195 Q: kw. No match.
+- 197 Q: kw. No match.
+- 200 Q: kw. No match.
+- 203 Q: web plus kw. Virbalas 2610.05149 (generalized Sierpiński/Riesel numbers in a single base) does not handle 2^k 3^l m + 1. No match.
+- 208 Q: kw. No match.
+- 212 Q: kw. No match.
+- 213 Q: kw. Eppstein 2606.18569 (hyperbolic Erdős–Anning) is a different question. No match.
+- 217 Q: issue #554 (Wang n=9) is already reported. No match.
+- 218 Q: kw. No match.
+- 233 Q: kw. No match.
+- 234 Q: kw. The OAI large-gaps lower density result does not give existence or continuity of f(c). No match.
+- 236 Q: kw. No match.
+- 238 Q: kw. No match.
+- 241 Q: kw. No match.
+- 243 Q: kw. Koizumi 2504.05933 is a.e.-α only (already credited in fc 263); 2503.12277 is Problem 315. No match.
+- 244 Q: kw. No match.
+- 247 Q: kw. No match.
+- 249 Q: kw. Kaneko–Suzuki–Tachiya 2601.20743 prove irrationality of Σ d(n)^k / t^{φ(n)}, a different series. No match; see N8.
+- 251 Q: kw. No match.
+- 252 S: already "open (Lean)" ([To26] in fc).
+- 254 S: already "open (Lean)".
+- 257 Q: kw. No match.
+- 260 S: already "open (Lean)" (Wang 2606.24972 credited in fc).
+- 261 Q: kw. No match.
+- 263 Q: kw. Koizumi is credited in fc. No match.
+- 264 Q: kw. Kovač–Tao is credited in fc. No match.
+- 267 S: already "open (Lean)".
+
+**Counts:** deep 13 (20, 32, 61, 65, 120, 142, 156, 161, 168, 174, 184, plus 5 and 82 read at abstract/intro level); quick 77; skipped beyond the common methods 9 (3, 172, 173, 181, 252, 254, 260, 267, and 111/130/138 at triage level).
+
+## Near-misses (rejected or not promoted; recorded so others need not repeat them)
+- **N1 #61:** Erdős–Hajnal is now proved for **every path**, twice and independently: Tung H. Nguyen 2610.24887 (Oct 2026) and Huang–Zhou–Zhou 2611.01963 (Nov 2026). This is not promoted because the problem (per fc) names only P5 and C5 as special cases, not general paths. It is worth a sentence on the site, so I flag it for the main session; it may already be on the page.
+- **N2 #20:** OpenAI sunflower proof. It resolves the problem but is already reported (PR #562).
+- **N3 #18:** Campbell 2612.01830 claims f(n) ≥ (1/128) loglog n logloglog n for all large practical n, answering Erdős's 1983 "f(n)/loglog n → ∞?". That question is not among fc #18's stated questions (infinitely many practical m with h(m) < (loglog m)^{O(1)}; h(n!) < n^{o(1)}; (log n)^{O(1)}), so it is not a match. It may belong to another problem number.
+- **N4 #148:** OAI "Short Egyptian fractions" claims log log F(k) ≍ k, which improves Konyagin's k/log k lower bound. The problem asks for good estimates (fc formalises a Θ for F(k) itself), so this is progress, not a resolution.
+- **N5 #120:** Yip 2611.14056, "resolution of the Erdős similarity problem in the large", is a different problem (unbounded A, measure in every unit interval).
+- **N6 #44, #100:**
+  - #44: Niu 2604.25214 is withdrawn, and it concerns perfect-difference-set extension, not the (1−ε)M^{1/2} density extension.
+  - #100: Ho 2604.15305 answers a dimension-free variant that the author explicitly calls a variant.
+- **N7 #82:** Dyson–McKay 2604.08215 gives an upper bound only.
+- **N8 #249:** Kaneko–Suzuki–Tachiya treats Σ d(n)^k/t^{φ(n)}, not Σ φ(n)/2^n.
+- **N9 #52:** the real-number sum-product disproofs answer the real variant only (already on the site per the yaml and wiki).
+- **N10 #5, #234, #238:** the OAI "positive lower density of large prime gaps" result answers an Erdős–Prachar question (p_n/n increasing indices), which is not one of these.
+- **N11 #159, #165, #51:** OAI cycle–clique Ramsey (m ≥ n only), off-diagonal r(s,t) for s ≥ 6, and totient fibers each concern different statements.
+- **N12 #124:** Guo 2612.09355 is the Burr–Erdős perturbed-sequence problem, not base-d digit sums.

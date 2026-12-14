@@ -40,3 +40,10 @@ results are finite verifications only, not a resolution.
 Best regards
 
 | 2026-12-10 | erdosproblemsonline@gmail.com | SHORT follow-up in the 2026-12-08 thread: #475 verified for p <= 41 (27,259,817,918 classes); the full draft note superseded; DOI linked | sent by monitor |
+
+## 2026-12-12: literature sweep, blocked step (for the monitor)
+- **What was blocked:** a permission check stopped this session from fetching erdosproblems.com problem and discussion pages. The site's robots.txt disallows AI crawlers, and the block was not retried or worked around.
+- **Checks completed:** surviving candidates were checked against the fc reference lists, teorth/erdosproblems issues and PRs, and Tao's wiki (frozen 2026-06-30).
+- **What a human must do:** read each problem's discussion thread (https://www.erdosproblems.com/forum/discuss/N) for every entry in search/LITERATURE.md marked "site thread unchecked" before submitting.
+- **Why this matters:** in the first 7 candidates checked by hand, 5 were already reported in those threads.
+| 2026-12-14 | erdosproblemsonline@gmail.com | Final short follow-up in the 2026-12-08 thread: #475 verified for p <= 43 (104,300,983,649 classes, audited by the monitor); says no more updates unless something changes | sent by monitor |
