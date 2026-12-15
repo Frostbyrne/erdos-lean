@@ -24,9 +24,33 @@ bound for every n ≥ 3.
 - for every n ≤ 10^18;
 - for every n ≡ 0 (mod 4) outside a set of at most O(N^{1/3} log N) integers up to N.
 
-Any counterexample with i = 3 must have 4 | n, an odd part of O(n^{1/3}), and n > 10^18.
+Any counterexample with i = 3 must have 4 | n, an odd part of O(n^{1/4}) (see below), and n > 10^24.
 
 Previous computation reached n ≤ 10^7 (all n), plus special families up to about 1.3·10^8 (Cong, 2026).
+
+## Extension to n ≤ 10^24 (stronger bound)
+
+**Theorem (A^4 bound).** Any i = 3 counterexample also satisfies A^4 ≤ (27/16)·n·(n/(n−1))^3, so
+A = O(n^{1/4}). The proof is in [`PROOF_A4.md`](PROOF_A4.md); an independent adversarial agent checked it
+and found it correct.
+
+**Search to 10^24.** Using this bound as the filter, [`ext/e699ext.c`](ext/) (GMP) enumerated all
+4,961,570 candidates n ≡ 0 (mod 4) with n ≤ 10^24 and A^4 ≤ 2n. The search ran on 128 shards in
+[Actions run 49355484989](https://github.com/Frostbyrne/erdos-lean/actions/runs/49355484989).
+- All shards were present and consistent: aggregate status COMPLETE_CONSISTENT, with counts and hashes
+  matching a single global enumeration.
+- It found 0 low-digit solutions and 0 full solutions.
+- Every primality test was deterministic (Miller–Rabin with 13 bases is proven correct below 3.3·10^24),
+  so nondet_primality = 0.
+
+The same run included four controls:
+- **(a)** With the prime 3 dropped, it reproduces exactly n = 28, 244, 2188, 19684 and 177148.
+- **(b)** The old filter at 10^18 reproduces exactly 4,173,061 candidates with 0 solutions.
+- **(c)** It agrees with an independent direct brute force for n ≤ 10^5 under four prime-set modes.
+- Its factorizations agree with a pure-Python factorizer.
+
+**So there is no counterexample with i = 3 and n ≤ 10^24.** This depends on the A^4 bound, which is
+proved and independently checked.
 
 ## Proof
 
