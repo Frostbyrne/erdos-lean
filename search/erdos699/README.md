@@ -52,6 +52,30 @@ The same run included four controls:
 **So there is no counterexample with i = 3 and n ≤ 10^24.** This depends on the A^4 bound, which is
 proved and independently checked.
 
+## Bounding j (Lemma N1)
+
+**Lemma N1.** In any i = 3 counterexample, j(j−1)(j−2) ≥ A·(n−1)(n−2)/(T1·T2) ≥ (n−1)(n−2)/6.
+
+*Proof.* By Lemma 1 of [`PROOF.md`](PROOF.md):
+- A·B0·C0 divides j;
+- B1·C1 divides j−1;
+- C2 divides j−2.
+
+These three divisors are pairwise coprime because A, B and C are, and j, j−1 and j−2 are all positive.
+Hence A·B·C ≤ j(j−1)(j−2). Finally, B·C = (n−1)(n−2)/(T1·T2) with T1·T2 ≤ 6. ∎
+
+**Corollaries.**
+- For each fixed j, a counterexample must have n < √6·j^{3/2} + 2. So only finitely many n need checking
+  for each j, with an explicit bound.
+- Every counterexample has n > 10^24. Exact integer arithmetic then gives j ≥ 5,503,212,081,491,046.
+  **So the i = 3 case holds for every j ≤ 5,503,212,081,491,045 and every n.** The previously stated
+  range was j ≤ 5.
+
+The lemma came from a further proof-search agent, and I checked it by hand. The same round produced other
+lemmas (an exact conic for C1, sharper bounds on d, and checks of the families n = 2^a and 3·2^a beyond
+10^24 that rely on FactorDB probable primes). None of those has been independently verified, so they are
+not claimed here.
+
 ## Proof
 
 The full proof is in [`PROOF.md`](PROOF.md). In outline: Kummer's theorem restricted to the lowest base-p
