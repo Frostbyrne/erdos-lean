@@ -44,7 +44,7 @@ and found it correct.
   so nondet_primality = 0.
 
 The same run included four controls:
-- **(a)** With the prime 3 dropped, it reproduces exactly n = 28, 244, 2188, 19684 and 177148.
+- **(a)** With the prime 3 dropped, it reproduces exactly n = 28, 244, 2188, 19684 and 177148 as solutions of the low-digit (Lemma 1) system, which is a necessary condition. They are not all full counterexamples: for example, n = 19684 fails the full gcd test.
 - **(b)** The old filter at 10^18 reproduces exactly 4,173,061 candidates with 0 solutions.
 - **(c)** It agrees with an independent direct brute force for n ≤ 10^5 under four prime-set modes.
 - Its factorizations agree with a pure-Python factorizer.
@@ -71,7 +71,7 @@ Hence A·B·C ≤ j(j−1)(j−2). Finally, B·C = (n−1)(n−2)/(T1·T2) with 
   **So the i = 3 case holds for every j ≤ 5,503,212,081,491,045 and every n.** The previously stated
   range was j ≤ 5.
 
-The lemma came from a further proof-search agent, and I checked it by hand. The same round produced other
+The lemma came from a further proof-search agent. I checked it by hand, and a separate adversarial agent confirmed the lemma and both corollaries (the j threshold is tight). Its brute force over n ≤ 20,000 on relaxed prime sets found 0 violations whenever T1·T2 ≤ 6. The same round produced other
 lemmas (an exact conic for C1, sharper bounds on d, and checks of the families n = 2^a and 3·2^a beyond
 10^24 that rely on FactorDB probable primes). None of those has been independently verified, so they are
 not claimed here.
