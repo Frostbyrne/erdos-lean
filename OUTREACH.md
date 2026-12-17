@@ -48,7 +48,7 @@ Best regards
 - **Why this matters:** in the first 7 candidates checked by hand, 5 were already reported in those threads.
 | 2026-12-14 | erdosproblemsonline@gmail.com | Final short follow-up in the 2026-12-08 thread: #475 verified for p <= 43 (104,300,983,649 classes, audited by the monitor); says no more updates unless something changes | sent by monitor |
 
-## 2026-12-15: Erdős #699, case i = 3 (READY: monitor to send as a NEW thread; this replaces the 2026-12-14 draft)
+## 2026-12-15: Erdős #699, case i = 3 (SENT 2026-12-17 by monitor as a new thread)
 
 Subject: Erdős #699: the case i = 3
 
